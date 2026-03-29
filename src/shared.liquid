@@ -1,0 +1,44 @@
+{% template date_range %}
+  {% assign start_epoch = current_start | date: "%s" | plus: 0 %}
+  {% assign now_epoch = "now" | date: "%s" | plus: 0 %}
+  {% assign today_epoch = now_epoch | plus: utc_offset %}
+
+  {% assign m = start_epoch | date: "%m" | plus: 0 %}
+  {% case m %}
+    {% when 1 %}{% assign mn = "Jan." %}
+    {% when 2 %}{% assign mn = "Feb." %}
+    {% when 3 %}{% assign mn = "March" %}
+    {% when 4 %}{% assign mn = "April" %}
+    {% when 5 %}{% assign mn = "May" %}
+    {% when 6 %}{% assign mn = "June" %}
+    {% when 7 %}{% assign mn = "July" %}
+    {% when 8 %}{% assign mn = "Aug." %}
+    {% when 9 %}{% assign mn = "Sept." %}
+    {% when 10 %}{% assign mn = "Oct." %}
+    {% when 11 %}{% assign mn = "Nov." %}
+    {% when 12 %}{% assign mn = "Dec." %}
+  {% endcase %}
+  {% assign start_day = start_epoch | date: "%-d" %}
+  {% assign start_label = mn | append: " " | append: start_day %}
+
+  {% assign m = today_epoch | date: "%m" | plus: 0 %}
+  {% case m %}
+    {% when 1 %}{% assign mn = "Jan." %}
+    {% when 2 %}{% assign mn = "Feb." %}
+    {% when 3 %}{% assign mn = "March" %}
+    {% when 4 %}{% assign mn = "April" %}
+    {% when 5 %}{% assign mn = "May" %}
+    {% when 6 %}{% assign mn = "June" %}
+    {% when 7 %}{% assign mn = "July" %}
+    {% when 8 %}{% assign mn = "Aug." %}
+    {% when 9 %}{% assign mn = "Sept." %}
+    {% when 10 %}{% assign mn = "Oct." %}
+    {% when 11 %}{% assign mn = "Nov." %}
+    {% when 12 %}{% assign mn = "Dec." %}
+  {% endcase %}
+  {% assign end_day = today_epoch | date: "%-d" %}
+  {% assign end_year = today_epoch | date: "%Y" %}
+  {% assign end_label = mn | append: " " | append: end_day | append: ", " | append: end_year %}
+
+  {{ start_label }} – {{ end_label }}
+{% endtemplate %}

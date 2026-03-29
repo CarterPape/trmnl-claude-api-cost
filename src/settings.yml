@@ -1,0 +1,18 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 
+serverless_language: 
+polling_url: https://trmnl-claude-cost.carter-pape.workers.dev/cost
+polling_headers: x-api-key={{ anthropic_admin_key }}
+polling_body: ''
+id: 271086
+custom_fields:
+- keyname: anthropic_admin_key
+  field_type: string
+  name: Anthropic Admin API Key
+name: Claude Cost
+refresh_interval: 15
